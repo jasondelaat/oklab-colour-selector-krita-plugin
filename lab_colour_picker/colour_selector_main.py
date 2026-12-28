@@ -83,4 +83,12 @@ class lab_colour_picker(QDockWidget):
         pass
 
 #lab_colour_picker().exec_()
-Krita.instance().addDockWidgetFactory(DockWidgetFactory("lab_colour_picker", DockWidgetFactoryBase.DockRight, lab_colour_picker)) 
+try:
+    dock_right = DockWidgetFactoryBase.DockPosition.DockRight
+except AttributeError:
+    # Older Krita bindings expose the enum values directly.
+    dock_right = DockWidgetFactoryBase.DockRight
+
+Krita.instance().addDockWidgetFactory(
+    DockWidgetFactory("lab_colour_picker", dock_right, lab_colour_picker)
+)
